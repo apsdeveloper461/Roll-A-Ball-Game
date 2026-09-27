@@ -1,9 +1,18 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
+
 public class PlayerController : MonoBehaviour
 {
+    // Count Text 
+    public TMP_Text countText;
+    //win Text
+    public TMP_Text winText;
+
     // As player is rigid bod so we need to hold it refernce
     private Rigidbody rb;
+    // count score of the player
+    private int score = 0;
     // Speed multiplier to make the ball actually move
     public float speed = 10f;
 
@@ -16,6 +25,10 @@ public class PlayerController : MonoBehaviour
     {
         // on start we hold the player in rigidbody reference
         rb = GetComponent<Rigidbody>();
+        // on start reset the score to 0
+        score = 0;
+        SetCountText();
+        winText.gameObject.SetActive(false);
 
     }
 
@@ -49,6 +62,21 @@ public class PlayerController : MonoBehaviour
         {
             // Deactivate the Pick Up object
             other.gameObject.SetActive(false);
+
+            // Increment the score
+            score++;
+            SetCountText();
+        }
+    }
+
+
+    void SetCountText()
+    {
+        // Update the count text to show the current score
+        countText.text = "Count: " + score.ToString();
+        if(score > 14)
+        {
+            winText.gameObject.SetActive(true);
         }
     }
 }
