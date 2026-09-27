@@ -41,6 +41,16 @@ public class PlayerController : MonoBehaviour
         // Multiply the movement by your speed variable
         rb.AddForce(movement * speed);
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        // Check if the player collides with an object tagged as "Pick Up"
+        if (other.gameObject.CompareTag("Pickup"))
+        {
+            // Deactivate the Pick Up object
+            other.gameObject.SetActive(false);
+        }
+    }
 }
 
 

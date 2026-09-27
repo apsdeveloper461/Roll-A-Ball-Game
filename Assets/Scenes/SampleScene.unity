@@ -2095,6 +2095,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pickup
       objectReference: {fileID: 0}
+    - target: {fileID: 1574612508697173979, guid: fb31c805379c9f0429d9a463460a6809, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8815011177199171764, guid: fb31c805379c9f0429d9a463460a6809, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7
